@@ -1,0 +1,104 @@
+# Repository specification
+
+`pacharanero/presentations` holds all of Marcus Baw's own slide decks in one public repository and publishes them with GitHub Pages at `https://slides.marcusbaw.com/`. It replaces one repository per talk.
+
+## Principles
+
+- One folder per talk, named `YYYY-slug`. The folder is served at `slides.marcusbaw.com/YYYY-slug/`.
+- Every deck is self-contained: its own `index.html`, its own assets and its own pinned Reveal.js version. No shared CSS or JavaScript between decks, so changing one deck can never change another talk.
+- marcusbaw.com is the index. It owns titles, dates, events, summaries, tags, PDFs and short URLs. This repository holds the decks themselves and nothing else about them.
+- Everything committed here is public. Private decks, undelivered drafts, and material held back for rights or patient-data reasons stay out (see Q1).
+- Old addresses keep working: every `pacharanero.github.io/<old-repo>/` address that has ever served a deck redirects to the deck's new home, keeping the `#/slide` part of the address.
+- No video or other large binaries. The house-style size budget applies: 10 MB per file, 500 MB for the published site.
+
+## Publishing
+
+- **Branch:** `live` is the default and published branch, as in Marcus's other deck repositories.
+- **Deploy:** GitHub Actions with `actions/upload-pages-artifact` and `actions/deploy-pages`, as house-style `docs.md` describes. No Jekyll and no `gh-pages` branch. Repository setting: Settings -> Pages -> Source: GitHub Actions. Pin every action to a full commit SHA confirmed at implementation time.
+- **Build:** `s/build` assembles `_site/` from the deck folders (`[0-9][0-9][0-9][0-9]-*/`), the root `index.html`, `404.html` and `CNAME`. Nothing else in the repository is published, so `spec/`, `s/` and `.github/` stay private to the source. There is no compilation step: decks are published byte for byte.
+- **Custom domain:** `CNAME` contains `slides.marcusbaw.com`. The DNS record is a Cloudflare CNAME `slides` -> `pacharanero.github.io`, proxy off (DNS only), so GitHub can issue the HTTPS certificate. Enforce HTTPS once the certificate is issued. Verify `marcusbaw.com` under the `pacharanero` account's Pages settings so no other account can claim the subdomain.
+- **Root page:** `index.html` redirects to `https://marcusbaw.com/presentations/`. `404.html` says the deck was not found and links to the same page.
+
+## Deck folders
+
+- Name: `YYYY-<site-slug>`, where `<site-slug>` is the slug of the deck's talk page on marcusbaw.com (`docs/presentations/<year>/<slug>.md`). The mapping is then visible from either side. `deck-inventory.md` lists every folder.
+- Contents: `index.html`, the assets it loads (`img/`, `css/`, fonts, Markdown slide files), and a short `README.md` giving the title, the talk page URL, and the provenance line `Imported from pacharanero/<repo> at <commit>`.
+- Not kept: `node_modules/`, `package.json` and lockfiles that only served build tooling, vendored Reveal.js copies, submodules, per-deck `.github/` workflows, per-deck `s/` scripts, `CNAME` files, editor workspace files, `.private/`, screenshots made for checking.
+- Reveal.js decks load Reveal.js from jsDelivr with a pinned version. Pin each deck to the newest version under which it still renders as it does today, judged by comparing screenshots of every slide against the current live deck. Most old decks currently load whatever the newest release is, because their CDN URLs carry no version.
+- Marp decks commit the built HTML (`index.html`) next to the Marp source. Publishing does not run Marp.
+- Root-absolute paths (`src="/..."`) are not allowed, because decks are served under a folder. None of the decks being imported uses them (checked 5 December 2026).
+- New decks start in this repository from `_template/`, which `s/build` does not publish, and follow house-style `presentations.md` (Reveal.js from a pinned CDN, the Marcus Baw visual identity, horizontal storyline with vertical drill-down). `s/new-deck YYYY-slug` copies the template. The talk page is created separately on marcusbaw.com with its `s/new-talk`.
+- Final slide: where practical, the last slide links to the talk page on marcusbaw.com.
+
+## Importing a deck
+
+Import a snapshot, not the full history. Each deck arrives in one commit:
+
+```text
+feat(decks): import 2015-opensourceistheonlyway
+
+Imported from pacharanero/2015-opensourceistheonlyway at 6a156d41.
+```
+
+The full history stays in the old repository, which is archived rather than deleted. Merging every history would bring in about 500 MB of old vendored Reveal.js copies and `node_modules`, including a 36 MB PhantomJS binary in three of them, for little benefit.
+
+Import from the local clones in `~/code/presentation-repos/`, after `git pull --ff-only`, from the branch GitHub Pages currently publishes (recorded in `deck-inventory.md`). Check the clone has no uncommitted or unpushed work first.
+
+Import order: one deck first, all the way through (import, publish, switch the talk page, redirect the old address, archive the old repository), before any batch. Then batches by year, newest first.
+
+## Old addresses
+
+Two kinds of old address must keep working:
+
+1. **Current Pages addresses** such as `pacharanero.github.io/2015-opensourceistheonlyway/`. marcusbaw.com links to these today, and so may slides, event pages and papers.
+2. **Pre-rename addresses** such as `pacharanero.github.io/opensourceistheonlyway/`. Several deck repositories were renamed to `YYYY-slug` names, and GitHub Pages does not follow renames, so these already return 404 (checked 5 December 2026). They are the addresses most likely to be in old slides, papers and event pages; Marcus's own 2017 NHoS deck links to one.
+
+Plan: a user-site repository, `pacharanero/pacharanero.github.io`, serves redirect pages at every old path. The account has no user site today.
+
+- The user site must never have a custom domain. A user-site custom domain moves every `pacharanero` project Pages site under that domain. marcusbaw.com's spec rejected this for good reasons.
+- A project repository with Pages enabled takes its path before the user site does. So the user site only serves an old path once the old repository's Pages site is switched off. That makes the cutover for each deck instant: the redirect is already deployed and waiting.
+- Each old path gets an `index.html` that redirects with JavaScript, keeping the slide position: `location.replace("https://slides.marcusbaw.com/<folder>/" + location.search + location.hash)`. It also has a `<meta http-equiv="refresh">` fallback, a canonical link, and a visible link for anyone whose browser blocks both.
+- The user site's `404.html` handles deeper links (images, `?print-pdf` addresses) by mapping the first path segment through the same table and keeping the rest of the path.
+- The redirect table lives in one data file in that repository, generated from `deck-inventory.md`.
+- R3 proves the path precedence on one deck before anything is relied on.
+
+## Retiring an old deck repository
+
+Only after its deck is live at `slides.marcusbaw.com`, the talk page points there, and the redirect is deployed:
+
+1. Replace the README with a pointer to the new folder and the talk page.
+2. Switch off GitHub Pages for the repository.
+3. Check the old address now redirects, including a `#/3` slide address.
+4. Archive the repository. Do not delete it: it keeps the history, issues and stars.
+
+Each step changes a public repository, so Marcus approves each batch before it is done.
+
+## Decks that stay where they are
+
+- Decks owned by organisations: `ohtf/pcht2026` (PCHT 2026, short URL `/pews`), `NHSbuntu/nhsbuntu-redhat-bristol-2017.06.13`, `rcpch/about-the-rcpch-audit-engine-epilepsy12`. They belong to those organisations.
+- Google Slides decks, which marcusbaw.com embeds from their publish-to-web URLs.
+- PDFs, which marcusbaw.com keeps next to the talk page (its Q19).
+
+## Local work
+
+- `s/serve` serves the repository root on the first free port in 8000-8030 and prints the address. Use the Rust `http-server` crate when installed, otherwise `python3 -m http.server`. Never open `index.html` straight from disk.
+- At an event, a local clone and `s/serve` is the offline fallback if the venue network fails.
+
+## Checks
+
+`s/check` runs locally and in CI on every push and pull request:
+
+- Every local file a deck references exists, and no deck references `http://` content.
+- Every jsDelivr Reveal.js URL carries a version.
+- No `node_modules/`, no file over 10 MB, and the published `_site/` under 500 MB.
+- No root-absolute paths in decks.
+- Every deck folder has a `README.md` with a talk page link and a provenance line.
+- `reuse lint` passes.
+
+## Licensing
+
+The same as the decks' PDFs on marcusbaw.com: `LicenseRef-Slides`, meaning Marcus's own words are CC-BY-SA-4.0 and third-party material in a deck is not licensed for reuse. Scripts and workflow files are CC-BY-SA-4.0 like the site repository unless Marcus chooses otherwise (Q3). Record this in `LICENSES/`, `REUSE.toml` and the README.
+
+## House style
+
+House-style `presentations.md` currently says each talk is its own repository named after its folder slug. Once this repository is in use, that section changes to describe a single deck repository with a custom domain, and the per-talk template `pacharanero/reveal-js-cdn-template` is archived in favour of `_template/` (R12). That change is made in the house-style repository with Marcus's approval.
