@@ -35,6 +35,8 @@ Every deck to import, checked on 5 December 2026. Talk pages are on marcusbaw.co
 
 Links to old addresses found inside the decks themselves (5 December 2026): `opensourceistheonlyway` (4), `2014-scimp-curriculum`, `2015-letsmakeehealthservices`, `2015-opensourceistheonlyway`, `2025-rcpch-incubator-child-health-tech-conference` and `nhswifi2015` (1 each). Update these to the new addresses when the decks are imported. The redirects cover them anyway.
 
+The `2015-opensourceistheonlyway` pilot migrated on 6 December 2026. Both old deck paths redirect and the original repository is archived. Its row retains the import source and redirect aliases.
+
 ## Not imported
 
 | Deck | Reason |
