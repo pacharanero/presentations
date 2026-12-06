@@ -57,14 +57,14 @@ Two kinds of old address must keep working:
 1. **Current Pages addresses** such as `pacharanero.github.io/2015-opensourceistheonlyway/`. marcusbaw.com links to these today, and so may slides, event pages and papers.
 2. **Pre-rename addresses** such as `pacharanero.github.io/opensourceistheonlyway/`. Several deck repositories were renamed to `YYYY-slug` names, and GitHub Pages does not follow renames, so these already return 404 (checked 5 December 2026). They are the addresses most likely to be in old slides, papers and event pages; Marcus's own 2017 NHoS deck links to one.
 
-Plan: a user-site repository, `pacharanero/pacharanero.github.io`, serves redirect pages at every old path. The account has no user site today.
+A user-site repository, [`pacharanero/pacharanero.github.io`](https://github.com/pacharanero/pacharanero.github.io), serves redirect pages for the pilot. Add paths from the inventory as more decks are ready for cutover.
 
 - The user site must never have a custom domain. A user-site custom domain moves every `pacharanero` project Pages site under that domain. marcusbaw.com's spec rejected this for good reasons.
 - A project repository with Pages enabled takes its path before the user site does. So the user site only serves an old path once the old repository's Pages site is switched off. That makes the cutover for each deck instant: the redirect is already deployed and waiting.
 - Each old path gets an `index.html` that redirects with JavaScript, keeping the slide position: `location.replace("https://slides.marcusbaw.com/<folder>/" + location.search + location.hash)`. It also has a `<meta http-equiv="refresh">` fallback, a canonical link, and a visible link for anyone whose browser blocks both.
-- The user site's `404.html` handles deeper links (images, `?print-pdf` addresses) by mapping the first path segment through the same table and keeping the rest of the path.
+- R9 will add a user-site `404.html` for deeper paths such as images, keeping the rest of the path. The pilot's top-level redirects already preserve query strings such as `?print-pdf` when JavaScript is enabled.
 - The redirect table lives in one data file in that repository, generated from `deck-inventory.md`.
-- R3 proves the path precedence on one deck before anything is relied on.
+- R3 verification, 6 December 2026: the pilot and its [talk page](https://marcusbaw.com/presentations/2015/opensourceistheonlyway/) are live. The [user-site deployment](https://github.com/pacharanero/pacharanero.github.io/actions/runs/47670036020) has no custom domain. The pre-rename path `opensourceistheonlyway/` preserves the query and `#/3` and opens Reveal index 3 on the new host. The old project still serves `2015-opensourceistheonlyway/` ahead of the waiting redirect, and the other 23 project Pages addresses in the import inventory still return 200 without changing URL.
 
 ## Retiring an old deck repository
 
