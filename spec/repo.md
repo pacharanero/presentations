@@ -19,6 +19,8 @@
 - **Custom domain:** `CNAME` contains `slides.marcusbaw.com`. The DNS record is a Cloudflare CNAME `slides` -> `pacharanero.github.io`, proxy off (DNS only), so GitHub can issue the HTTPS certificate. Enforce HTTPS once the certificate is issued. Verify `marcusbaw.com` under the `pacharanero` account's Pages settings so no other account can claim the subdomain.
 - **Root page:** `index.html` redirects to `https://marcusbaw.com/presentations/`. `404.html` says the deck was not found and links to the same page.
 
+R2 verified on 6 December 2026: the [first Pages deployment](https://github.com/pacharanero/presentations/actions/runs/47652428929) passed. HTTPS is enforced, the root redirects in Chromium, and missing paths return the custom 404. `spec/repo.md` is not served by Pages.
+
 ## Deck folders
 
 - Name: `YYYY-<site-slug>`, where `<site-slug>` is the slug of the deck's talk page on marcusbaw.com (`docs/presentations/<year>/<slug>.md`). The mapping is then visible from either side. `deck-inventory.md` lists every folder.
