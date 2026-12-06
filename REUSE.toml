@@ -9,3 +9,7 @@ SPDX-FileCopyrightText = "2026 Marcus Baw"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # Add each imported deck directory to a LicenseRef-Slides annotation.
+[[annotations]]
+path = ["2015-opensourceistheonlyway/**"]
+SPDX-FileCopyrightText = "Marcus Baw and the co-presenters named on each talk page; third-party material belongs to its owners"
+SPDX-License-Identifier = "LicenseRef-Slides"

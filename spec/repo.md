@@ -48,6 +48,8 @@ Import from the local clones in `~/code/presentation-repos/`, after `git pull --
 
 Import order: one deck first, all the way through (import, publish, switch the talk page, redirect the old address, archive the old repository), before any batch. Then batches by year, newest first.
 
+R3 pilot comparison, 6 December 2026: the candidate pins Reveal.js 6.0.2 and uses its `dist/plugin/` paths. All 18 slides matched the live deck pixel for pixel in Chromium at 1280 × 720 and 915 × 412, both on entry and after all fragments were revealed. The comparison fixed the countdown clock and disabled transitions. Both versions opened `#/3` at Reveal index 3. Existing clipping on some slides was left unchanged.
+
 ## Old addresses
 
 Two kinds of old address must keep working:

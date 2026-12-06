@@ -18,4 +18,4 @@ The decks are being migrated. See [the specification](spec/README.md) for the in
 
 ## Licensing
 
-Scripts, workflows and other repository material are [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt), copyright Marcus Baw. Decks use `LicenseRef-Slides`: Marcus's own words and diagrams are CC BY-SA 4.0, but these terms do not license third-party material or co-presenters' contributions.
+Scripts, workflows and other repository material are [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt), copyright Marcus Baw. Decks use [LicenseRef-Slides](LICENSES/LicenseRef-Slides.txt): Marcus's own words and diagrams are CC BY-SA 4.0, but these terms do not license third-party material or co-presenters' contributions.
