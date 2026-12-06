@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Preview decks from the repository root on the first free loopback port (8000-8030).
+# Install the Rust http-server for the preferred server; Python 3 provides the fallback.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+command -v python3 >/dev/null || { echo 'Install Python 3 to select a preview port.' >&2; exit 1; }
+port=$(python3 - <<'PY'
+import errno
+import socket
+
+for port in range(8000, 8031):
+    try:
+        with socket.socket(socket.AF_INET6) as probe:
+            probe.bind(('::1', port))
+    except OSError as exc:
+        if exc.errno not in {errno.EAFNOSUPPORT, errno.EPROTONOSUPPORT, errno.EADDRNOTAVAIL}:
+            continue
+    try:
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', port))
+    except OSError:
+        continue
+    print(port)
+    break
+else:
+    raise SystemExit('No free preview port in 8000-8030.')
+PY
+)
+printf 'Open http://127.0.0.1:%s/\n' "$port"
+if command -v http-server >/dev/null && http-server --help 2>/dev/null | grep -F 'Esteban Borai' >/dev/null; then
+  exec http-server --index --host 127.0.0.1 --port "$port" "$@" .
+fi
+exec python3 -m http.server --bind 127.0.0.1 "$@" "$port"

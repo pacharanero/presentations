@@ -86,9 +86,9 @@ Each step changes a public repository, so Marcus approves each batch before it i
 
 ## Checks
 
-`s/check` runs locally and in CI on every push and pull request:
+`s/check` runs locally and in CI on every branch push and pull request. The Pages workflow calls the same CI before deploying from `live`. CI installs the REUSE CLI directly rather than using the Docker-based REUSE action, so `s/check` runs the same checks in both places.
 
-- Every local file a deck references exists, and no deck references `http://` content.
+- Statically declared local references in deck HTML, CSS, SVG and Markdown resolve within that deck, and none uses `http://`. References assembled at runtime need a browser check during import.
 - Every jsDelivr Reveal.js URL carries a version.
 - No `node_modules/`, no file over 10 MB, and the published `_site/` under 500 MB.
 - No root-absolute paths in decks.
@@ -97,7 +97,7 @@ Each step changes a public repository, so Marcus approves each batch before it i
 
 ## Licensing
 
-The same as the decks' PDFs on marcusbaw.com: `LicenseRef-Slides`, meaning Marcus's own words are CC-BY-SA-4.0 and third-party material in a deck is not licensed for reuse. Scripts and workflow files are CC-BY-SA-4.0 like the site repository unless Marcus chooses otherwise (Q3). Record this in `LICENSES/`, `REUSE.toml` and the README.
+The same as the decks' PDFs on marcusbaw.com: `LicenseRef-Slides`, meaning Marcus's own words and diagrams are CC-BY-SA-4.0 and third-party material in a deck is not licensed for reuse. Other repository material, including scripts and workflows, is CC-BY-SA-4.0, copyright Marcus Baw (Q3). See `LICENSES/`, `REUSE.toml` and the README. Add `LICENSES/LicenseRef-Slides.txt` with the first deck, since `reuse lint` rejects unused licence texts.
 
 ## House style
 

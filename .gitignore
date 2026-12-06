@@ -1,0 +1,12 @@
+/_site/
+node_modules/
+/.private/
+__pycache__/
+
+# Disposable agent and browser-automation artefacts
+/.claude/
+/.playwright-mcp/
+/.playwright/
+/playwright-report/
+/blob-report/
+/test-results/

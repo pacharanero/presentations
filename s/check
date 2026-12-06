@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Check deck files, links and licensing before committing. Install Python 3 and REUSE first.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+command -v python3 >/dev/null || { echo 'Install Python 3 to check the site.' >&2; exit 1; }
+command -v reuse >/dev/null || { echo 'Install REUSE: https://reuse.software/tutorial/#install-reuse' >&2; exit 1; }
+exec python3 -B s/site.py check "$@"
