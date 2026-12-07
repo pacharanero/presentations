@@ -51,4 +51,6 @@ R4 checked the website, forum migration notes, linked discussion threads, deck l
 | `2026-digital-preservation-in-healthcare` | Not delivered (marcusbaw.com Q4). |
 | GitEHR pitch deck, `sct` walkthrough, NHS data centres | Private or not delivered (marcusbaw.com Q4, Q5). Not under version control; see Q1. |
 | Decks held back on marcusbaw.com (its Q21) | Rights or patient-data concerns. Import only once cleared there. |
+| `2016-gpit-future` | Never written: the slides are only the template placeholders. Local only, kept as a tarball in the presentations workspace (Marcus, 7 December 2026). |
+| `2014-wifisurvey` | An early copy of the #nhswifi2014 deck (imported as `2014-ehilive-nhswifi`), plus the survey map and raw survey responses, which hold personal data (Q7). Never import. Local only, kept as a tarball in the presentations workspace (Marcus, 7 December 2026). |
 | `revealjs-cdn-template`, `revealjs-submodule-template`, `revealjs-skill` | Tooling, not decks. The CDN template becomes `_template/` (R10); the others are left alone. |
