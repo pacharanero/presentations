@@ -4,7 +4,7 @@ Every deck to import, checked on 5 December 2026. Talk pages are on marcusbaw.co
 
 "Old addresses" are the paths under `https://pacharanero.github.io/` that must redirect to the new folder. The first is the current Pages address; any others are pre-rename names that already return 404. Pre-rename names come from the clones' remote URLs, so a repository renamed more than once may have older names not listed here (R4).
 
-## To import
+## Migrated
 
 | New folder | Talk page | Repository today (Pages branch) | Local clone | Old addresses |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,9 @@ Every deck to import, checked on 5 December 2026. Talk pages are on marcusbaw.co
 
 Links to old addresses found inside the decks themselves (5 December 2026): `opensourceistheonlyway` (4), `2014-scimp-curriculum`, `2015-letsmakeehealthservices`, `2015-opensourceistheonlyway`, `2025-rcpch-incubator-child-health-tech-conference` and `nhswifi2015` (1 each). Update these to the new addresses when the decks are imported. The redirects cover them anyway.
 
-The `2015-opensourceistheonlyway` pilot migrated on 6 December 2026. Both old deck paths redirect and the original repository is archived. Its row retains the import source and redirect aliases.
+All 24 decks are live on `slides.marcusbaw.com` and embedded on their talk pages. The inventory retains the import sources and 31 redirect aliases. The five Q7 originals are private; the other 19 are archived. Organisation-owned and unpublished decks below were not moved.
+
+R4 checked the website, forum migration notes, linked discussion threads, deck links and web search results. No additional aliases for these 24 decks were confirmed.
 
 ## Not imported
 

@@ -12,12 +12,13 @@ Anything that changes a public repository other than this one (the old deck repo
 
 ## Phase 2 - the rest of the decks
 
-- [ ] **R4 - Find other old addresses.** Look for other old names before they are needed. Search marcusbaw.com, the forum migration notes, the decks and the web for `pacharanero.github.io/` links, and add any old name found to `deck-inventory.md`.
-- [ ] **R5 - Import 2020-2025.** Nine decks: `2020-howto-opensource-rewired-dev-conf`, `2020-ositowfm-rewired-dev-conf`, `2020-rewired-dev-conf-intro`, `2021-hett-dgc-rc3-ositowfm`, `2021-ositowfm-odsl`, `2022-lets-talk-digital-debate`, `2024-ositowfm-lets-do-digital`, `2025-lets-talk-digital-clinical-safety` and `2025-rcpch-incubator-cht2025`, following the R3 process, with redirects deployed before Pages is switched off.
-- [ ] **R6 - Import 2016-2018.** `2016-creative-business-launcher-workshop`, `2016-hackyourproductivity`, `2017-nhos-redhat-leeds`, `2017-nhsbuntu-summer-school`, `2017-prsb-child-health-gp-perspective`, `2018-nhsopensource-at-pint-of-science-nottm`.
-- [ ] **R7 - Import 2014-2015.** The remaining 2014 and 2015 decks, which carry most of the pre-rename addresses.
-- [ ] **R8 - Retire the old repositories.** For each imported deck, once its redirect works: README pointer, Pages off, archive, in batches Marcus approves. Update `deck-inventory.md` as each one is retired.
-- [ ] **R9 - Catch-all 404 redirect.** The user site's `404.html` maps deeper old paths (images, `?print-pdf`) through the same table, keeping the rest of the path.
+- [x] **R13 - Migrate the five priority decks.** Published the five replacements without the source exports, verified their redirects and made the old repositories private (Q7).
+- [x] **R4 - Find other old addresses.** Checked the site, forum notes, decks and web; the inventory records the 31 confirmed paths.
+- [x] **R5 - Import 2020-2025.** Published all nine inventoried decks and switched their talk pages.
+- [x] **R6 - Import 2016-2018.** Published all six inventoried decks and switched their talk pages.
+- [x] **R7 - Import 2014-2015.** Published the remaining inventoried decks and switched their talk pages.
+- [x] **R8 - Retire the old repositories.** Nineteen archived, five made private, none deleted. One archived repository still serves its own redirect because GitHub would not disable Pages; see `repo.md`.
+- [x] **R9 - Catch-all 404 redirect.** The user site's `404.html` maps known deeper old paths through the same table, keeping the path, query and fragment in browsers with JavaScript.
 
 ## Phase 3 - new decks start here
 
