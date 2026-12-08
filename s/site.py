@@ -22,10 +22,13 @@ FILE_LIMIT = 10_000_000
 SITE_LIMIT = 500_000_000
 FORBIDDEN = {'node_modules', 's', 'CNAME', 'package.json', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml'}
 VIDEO = {'.avi', '.m4v', '.mkv', '.mov', '.mp4', '.mpeg', '.mpg', '.ogv', '.webm', '.wmv'}
+EXPORTS = {'.csv', '.tsv'}
 
 
 def deck_files(deck):
     for path in sorted(deck.iterdir()):
+        if path.name.lower() in {'data', 'locations.txt'} or path.suffix.lower() in EXPORTS:
+            raise ValueError(f'{path}: data exports are not allowed in a published deck')
         if path.name.startswith('.') or path.name in FORBIDDEN or path.suffix.lower() in VIDEO:
             raise ValueError(f'{path}: not allowed in a published deck')
         if path.is_symlink():

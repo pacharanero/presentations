@@ -106,6 +106,19 @@ class SiteTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('expected a talk page URL', result.stderr)
 
+    def test_build_rejects_data_exports(self):
+        for name in ('data/results.json', 'img/results.CSV', 'locations.txt'):
+            with self.subTest(name=name):
+                path = self.write(f'{DECK}/{name}', 'Fixture')
+                self.assertIn('data exports are not allowed', self.run_site('build').stderr)
+                path.unlink()
+                if path.parent.name == 'data':
+                    path.parent.rmdir()
+
+    def test_check_requires_reveal_slide_hashes(self):
+        self.write(f'{DECK}/index.html', '<script>Reveal.initialize({hash: false});</script>')
+        self.assertIn('set hash: true', self.run_site('check').stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -143,6 +143,10 @@ def check_deck(deck, contents):
     if not TALK_LINK.search(readme) or not PROVENANCE.search(readme):
         yield f'{deck}/README.md: expected a talk page URL and an Imported from pacharanero/<repo> at <commit> line'
     published = {path.relative_to(deck).as_posix() for path in contents}
+    index = (deck / 'index.html').read_text(encoding='utf-8-sig')
+    reveal = re.search(r'Reveal\.initialize\s*\(\s*\{(.*?)\}\s*\)', index, re.DOTALL)
+    if reveal and re.findall(r'\bhash\s*:\s*(true|false)\b', reveal[1])[-1:] != ['true']:
+        yield f'{deck}/index.html: set hash: true in Reveal.initialize to preserve slide links'
     for path in contents:
         for url in dict.fromkeys(references(path)):
             error = url_error(url, path.relative_to(deck), published)
