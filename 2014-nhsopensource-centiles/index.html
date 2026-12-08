@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>centiles - a problem too small to bother with</title>
+
+		<meta name="description" content="A framework for easily creating beautiful presentations using HTML">
+		<meta name="author" content="Hakim El Hattab">
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/solarized.css" id="theme">
+
+	</head>
+
+	<body>
+		<div class="reveal">
+			<!-- Any section element inside of this container is displayed as a slide -->
+			<div class="slides">
+				<section>
+					<h1>centiles</h1>
+					<h3>a problem too small to bother with</h3>
+					<p>
+						<small>Marcus Baw<br/>Director, openGPSoC &amp; BawMedical<br/><a href="https://twitter.com/marcus_baw">@marcus_baw</a></small>
+					</p>
+				</section>
+
+				<section>
+					<section>
+						<h2>What are centiles?</h2>
+					</section>
+					<section>
+						a way of representing child growth <br/>
+						comparing them to peers of the same age
+					</section>
+					<section>
+						<img src="img/Normal_distribution_and_scales.PNG">
+					</section>
+				</section>
+
+				<section>
+					<h2>How were centiles used 'pre-paperlessness'?</h2>
+					we used centile <em>cards</em>, entered data, filed in paper notes <br/>
+					this allowed longitudinal monitoring
+				</section>
+
+				<section>
+					<section>
+						<h2>New Modern Workflow</h2>
+					</section>
+					<section>
+						<img src="img/growth-charts-rcpch.png">
+					</section>
+					<section>
+						<img src="img/girls-growth-chart-sample.png">
+					</section>
+					<section>
+						print
+					</section>
+					<section>
+						annotate
+					</section>
+					<section>
+						scan
+					</section>
+					<section>
+						print
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<h2>Surely some of the GP systems have Growth Chart Functions?</h2>
+					</section>
+					<section>
+						EMIS
+						<img src="img/EMIS growth charts view.png">
+					</section>
+					<section>
+						s1
+						<img src="img/S1growthchart.png">
+					</section>
+					<section>
+						Vision3
+						<img src="img/Vision3ChildHealthApp.png">
+					</section>
+				</section>
+
+			<div>
+		</div>
+
+
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/markdown.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/zoom.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
+		<script>
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+				hash: true,
+                transitionSpeed: 'slow', // default/fast/slow
+
+				// Parallax scrolling
+				// parallaxBackgroundImage: 'https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg',
+				// parallaxBackgroundSize: '2100px 900px',
+
+				plugins: [RevealMarkdown, RevealZoom, RevealNotes],
+			});
+		</script>
+	</body>
+</html>
