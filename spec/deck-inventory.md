@@ -45,11 +45,10 @@ R4 checked the website, forum migration notes, linked discussion threads, deck l
 | --- | --- |
 | `ohtf/pcht2026` | Owned by OHTF. Stays there. |
 | `NHSbuntu/nhsbuntu-redhat-bristol-2017.06.13` | Owned by the NHSbuntu organisation. Stays there. |
-| `rcpch/about-the-rcpch-audit-engine-epilepsy12` | Owned by RCPCH. Stays there. A `pacharanero` repository of the same name also has Pages; Q4 decides whether it is a duplicate to retire. |
+| `rcpch/about-the-rcpch-audit-engine-epilepsy12` | Owned by RCPCH. Stays there. A `pacharanero` repository of the same name also has Pages; Kept as Marcus's own copy, independent of the RCPCH organisation (Q4). |
 | `2016-3d-printing-make-shift-do` | Has a talk page but no published deck. Import only if marcusbaw.com decides to show it. |
 | `2021-wesharexasit-coding-and-software-101` | Local only, never pushed. Import only if marcusbaw.com decides to show it. |
-| `2026-digital-preservation-in-healthcare` | Not delivered (marcusbaw.com Q4). |
-| GitEHR pitch deck, `sct` walkthrough, NHS data centres | Private or not delivered (marcusbaw.com Q4, Q5). Not under version control; see Q1. |
+| GitEHR pitch deck, `sct` walkthrough, NHS data centres, digital preservation | Private or not delivered. In `pacharanero/presentations-private` (Q1). A draft moves here when it is delivered. |
 | Decks held back on marcusbaw.com (its Q21) | Rights or patient-data concerns. Import only once cleared there. |
 | `2016-gpit-future` | Never written: the slides are only the template placeholders. Local only, kept as a tarball in the presentations workspace (Marcus, 7 December 2026). |
 | `2014-wifisurvey` | An early copy of the #nhswifi2014 deck (imported as `2014-ehilive-nhswifi`), plus the survey map and raw survey responses, which hold personal data (Q7). Never import. Local only, kept as a tarball in the presentations workspace (Marcus, 7 December 2026). |
