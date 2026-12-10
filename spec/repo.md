@@ -1,11 +1,11 @@
 # Repository specification
 
-`pacharanero/presentations` holds all of Marcus Baw's own slide decks in one public repository and publishes them with GitHub Pages at `https://slides.marcusbaw.com/`. It replaces one repository per talk.
+`pacharanero/presentations` holds Marcus Baw's own slide decks and selected Open Health Technology Foundation (OHTF) decks in one public repository and publishes them with GitHub Pages at `https://slides.marcusbaw.com/`. It replaces one repository per talk for these decks.
 
 ## Principles
 
 - One folder per talk, named `YYYY-slug`. The folder is served at `slides.marcusbaw.com/YYYY-slug/`.
-- Every deck is self-contained: its own `index.html`, its own assets and its own pinned Reveal.js version. No shared CSS or JavaScript between decks, so changing one deck can never change another talk.
+- Every deck is self-contained: its own `index.html`, its own assets and its own pinned renderer. No shared CSS or JavaScript between decks, so changing one deck can never change another talk.
 - marcusbaw.com is the index. It owns titles, dates, events, summaries, tags, PDFs and short URLs. This repository holds the decks themselves and nothing else about them.
 - Everything committed here is public. Private decks, undelivered drafts, and material held back for rights or patient-data reasons stay out (see Q1).
 - Old addresses keep working: every `pacharanero.github.io/<old-repo>/` address that has ever served a deck redirects to the deck's new home, keeping the `#/slide` part of the address.
@@ -24,7 +24,7 @@ R2 verified on 6 December 2026: the [first Pages deployment](https://github.com/
 ## Deck folders
 
 - Name: `YYYY-<site-slug>`, where `<site-slug>` is the slug of the deck's talk page on marcusbaw.com (`docs/presentations/<year>/<slug>.md`). The mapping is then visible from either side. `deck-inventory.md` lists every folder.
-- Contents: `index.html`, the assets it loads (`img/`, `css/`, fonts, Markdown slide files), and a short `README.md` giving the title, the talk page URL, and the provenance line `Imported from pacharanero/<repo> at <commit>`.
+- Contents: `index.html`, the assets it loads (`img/`, `css/`, fonts, Markdown slide files), and a short `README.md` giving the title, the talk page URL, and the provenance line `Imported from <owner>/<repo> at <commit>`.
 - Never import personal data, respondents' records or workshop exports. The build rejects `data/`, CSV and TSV files, and `locations.txt` (Q7).
 - Not kept: `node_modules/`, `package.json` and lockfiles that only served build tooling, vendored Reveal.js copies, submodules, per-deck `.github/` workflows, per-deck `s/` scripts, `CNAME` files, editor workspace files, `.private/`, screenshots made for checking.
 - Reveal.js decks load Reveal.js from jsDelivr with a pinned version. Pin each deck to the newest version under which it still renders as it does today, judged by comparing screenshots of every slide against the current live deck. Most old decks currently load whatever the newest release is, because their CDN URLs carry no version.
@@ -91,9 +91,11 @@ The migration compared every slide against the old public deck at 1280 × 720, i
 
 ## Decks that stay where they are
 
-- Decks owned by organisations: `ohtf/pcht2026` (PCHT 2026, short URL `/pews`), `NHSbuntu/nhsbuntu-redhat-bristol-2017.06.13`, `rcpch/about-the-rcpch-audit-engine-epilepsy12`. They belong to those organisations.
+- RCPCH-owned decks, including `rcpch/about-the-rcpch-audit-engine-epilepsy12`, and `NHSbuntu/nhsbuntu-redhat-bristol-2017.06.13` stay with their organisations.
 - Google Slides decks, which marcusbaw.com embeds from their publish-to-web URLs.
 - PDFs, which marcusbaw.com keeps next to the talk page (its Q19).
+
+Selected OHTF decks can be published here with Marcus's approval. Keep the OHTF attribution and upstream licence terms, and leave the upstream repository and Pages site unchanged unless separately approved. The first is the PCHT 2026 Digital PEWS talk (`ohtf/pcht2026`, short URL `/pews`).
 
 ## Local work
 
@@ -113,7 +115,7 @@ The migration compared every slide against the old public deck at 1280 × 720, i
 
 ## Licensing
 
-The same as the decks' PDFs on marcusbaw.com: `LicenseRef-Slides`, meaning Marcus's own words and diagrams are CC-BY-SA-4.0 and third-party material in a deck is not licensed for reuse. Other repository material, including scripts and workflows, is CC-BY-SA-4.0, copyright Marcus Baw (Q3). See `LICENSES/`, `REUSE.toml` and the README. Add `LICENSES/LicenseRef-Slides.txt` with the first deck, since `reuse lint` rejects unused licence texts.
+Marcus's legacy decks use `LicenseRef-Slides`, meaning Marcus's own words and diagrams are CC-BY-SA-4.0 and no licence is granted here for third-party material. OHTF imports retain their upstream terms and record asset-specific licences in their own READMEs and `REUSE.toml`. Other repository material, including scripts and workflows, is CC-BY-SA-4.0, copyright Marcus Baw (Q3).
 
 ## House style
 

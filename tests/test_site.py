@@ -106,6 +106,21 @@ class SiteTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('expected a talk page URL', result.stderr)
 
+    def test_check_accepts_ohtf_provenance_and_marp_builtin(self):
+        self.write(f'{DECK}/README.md', 'https://marcusbaw.com/presentations/2026/example/\n\n'
+                   'Imported from ohtf/example at abcdef1\n')
+        self.write(f'{DECK}/theme.css', '''/* @theme example */
+          @import 'default';
+          @import 'missing.css';
+        ''')
+        self.write(f'{DECK}/other.css', "@import 'default';\n")
+        result = self.run_site('check')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stderr.splitlines(), [
+            f'{DECK}/other.css: local file is missing from the published deck: default',
+            f'{DECK}/theme.css: local file is missing from the published deck: missing.css',
+        ])
+
     def test_build_rejects_data_exports(self):
         for name in ('data/results.json', 'img/results.CSV', 'locations.txt'):
             with self.subTest(name=name):

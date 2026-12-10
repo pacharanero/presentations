@@ -39,11 +39,16 @@ All 24 decks are live on `slides.marcusbaw.com` and embedded on their talk pages
 
 R4 checked the website, forum migration notes, linked discussion threads, deck links and web search results. No additional aliases for these 24 decks were confirmed.
 
+## OHTF imports
+
+| New folder | Talk page | Upstream (Pages branch) | Upstream URL |
+| --- | --- | --- | --- |
+| `2026-digital-pews-pcht2026` | `2026/digital-pews-pcht2026` | `ohtf/pcht2026` (main) | <https://ohtf.github.io/pcht2026/> stays online |
+
 ## Not imported
 
 | Deck | Reason |
 | --- | --- |
-| `ohtf/pcht2026` | Owned by OHTF. Stays there. |
 | `NHSbuntu/nhsbuntu-redhat-bristol-2017.06.13` | Owned by the NHSbuntu organisation. Stays there. |
 | `rcpch/about-the-rcpch-audit-engine-epilepsy12` | Owned by RCPCH. Stays there. A `pacharanero` repository of the same name also has Pages; Kept as Marcus's own copy, independent of the RCPCH organisation (Q4). |
 | `2016-3d-printing-make-shift-do` | Has a talk page but no published deck. Import only if marcusbaw.com decides to show it. |

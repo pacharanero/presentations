@@ -1,6 +1,6 @@
 # presentations specification
 
-This repository brings Marcus Baw's slide decks, which currently live in about 24 separate GitHub repositories, into one repository published at `slides.marcusbaw.com`. marcusbaw.com embeds the decks on its talk pages and gives current talks short URLs such as `marcusbaw.com/pews`.
+This repository holds Marcus Baw's slide decks and selected Open Health Technology Foundation decks, published at `slides.marcusbaw.com`. marcusbaw.com embeds the decks on its talk pages and gives current talks short URLs such as `marcusbaw.com/pews`.
 
 ## Reading order
 

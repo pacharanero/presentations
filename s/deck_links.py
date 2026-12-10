@@ -23,9 +23,11 @@ MD_URL = re.compile(
     r'|^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>]+)>|(\S+))|<(https?://[^>\s]+)>',
     re.MULTILINE | re.IGNORECASE,
 )
-PROVENANCE = re.compile(r'^Imported from pacharanero/[\w.-]+ at [0-9a-fA-F]{7,40}\.?[ \t]*$', re.MULTILINE)
+PROVENANCE = re.compile(r'^Imported from (?:pacharanero|ohtf)/[\w.-]+ at [0-9a-fA-F]{7,40}\.?[ \t]*$', re.MULTILINE)
 TALK_LINK = re.compile(r'https://marcusbaw\.com/presentations/\d{4}/[a-z0-9-]+/?(?=$|[\s)>])')
 VERSION = re.compile(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?')
+MARP_THEME = re.compile(r'/\*\s*@theme\s+[\w-]+\s*\*/')
+MARP_BUILTINS = {'default', 'gaia', 'uncover'}
 
 
 def matches(pattern, text):
@@ -98,6 +100,9 @@ def references(path):
         return []
     text = path.read_text(encoding='utf-8-sig')
     if suffix == '.css':
+        if MARP_THEME.search(text):
+            # Marp resolves bare built-in theme imports during HTML generation.
+            return (url for url in css_urls(text) if url not in MARP_BUILTINS)
         return css_urls(text)
     if suffix in {'.md', '.markdown'}:
         text = re.sub(r'^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[ \t]*$', '', text,
@@ -141,7 +146,7 @@ def url_error(url, relative_to, published):
 def check_deck(deck, contents):
     readme = (deck / 'README.md').read_text(encoding='utf-8-sig')
     if not TALK_LINK.search(readme) or not PROVENANCE.search(readme):
-        yield f'{deck}/README.md: expected a talk page URL and an Imported from pacharanero/<repo> at <commit> line'
+        yield f'{deck}/README.md: expected a talk page URL and an Imported from <owner>/<repo> at <commit> line'
     published = {path.relative_to(deck).as_posix() for path in contents}
     index = (deck / 'index.html').read_text(encoding='utf-8-sig')
     reveal = re.search(r'Reveal\.initialize\s*\(\s*\{(.*?)\}\s*\)', index, re.DOTALL)

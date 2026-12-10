@@ -8,8 +8,8 @@ Start with [spec/README.md](spec/README.md), then the [repository README](README
 
 ## Invariants
 
-- Keep each `YYYY-slug/` deck self-contained, with its own assets and a pinned Reveal.js version. Preview through HTTP, not `file://`.
-- Commit only cleared public decks. Keep out private or undelivered material, patient data, video, large media and other people's material unless cleared for publication in an included deck. Do not import organisation-owned decks.
+- Keep each `YYYY-slug/` deck self-contained, with its own assets and a pinned renderer. Preview through HTTP, not `file://`.
+- Commit only cleared public decks. Selected OHTF decks can come here with approval and their original attribution and licences. RCPCH-owned decks stay with RCPCH. Keep out private or undelivered material, patient data, video, large media and uncleared third-party material.
 - Never create a Git repository inside the Insync presentations workspace. Keep local captures and drafts out of Git.
 - Do not switch off an old Pages site before its replacement and redirect are live and checked.
 

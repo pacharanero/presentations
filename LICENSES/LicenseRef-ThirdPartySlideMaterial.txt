@@ -1,0 +1,3 @@
+Third-party slide material
+
+These images are reproduced in the context of the talk. Their rights remain with their respective holders. This repository grants no separate permission to reuse them and does not imply endorsement by those holders.
