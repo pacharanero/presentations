@@ -22,6 +22,6 @@ Anything that changes a public repository other than this one (the old deck repo
 
 ## Phase 3 - new decks start here
 
-- [~] **R10 - Deck template.** `s/new-deck` defaults to Marp and offers a pinned Reveal.js starter. Both use the writing guide in `_template/`. Archive the old template after the replacement is published, leaving its demo online.
-- [~] **R11 - PDF snapshots in CI.** Generate Reveal.js and Marp PDFs with `s/snapshot` or the on-demand workflow. Commit reviewed PDFs in `snapshots/`, outside Pages. marcusbaw.com still controls publication.
+- [x] **R10 - Deck template.** `s/new-deck` defaults to Marp and offers a pinned Reveal.js starter. The writing guide is in `_template/`. The old template is archived and its demo remains online.
+- [x] **R11 - PDF snapshots in CI.** Committed 25 PDFs in `snapshots/`, outside Pages. The on-demand workflow was verified with [Reveal.js](https://github.com/pacharanero/presentations/actions/runs/48847990485) and [Marp](https://github.com/pacharanero/presentations/actions/runs/48847990534). marcusbaw.com still controls publication.
 - [x] **R12 - Propose the house-style update.** [House-style PR #1](https://github.com/pacharanero/house-style/pull/1) documents Marp, Reveal.js and consolidated publishing, and is open for Marcus's approval.
