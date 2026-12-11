@@ -23,7 +23,8 @@ MD_URL = re.compile(
     r'|^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>]+)>|(\S+))|<(https?://[^>\s]+)>',
     re.MULTILINE | re.IGNORECASE,
 )
-PROVENANCE = re.compile(r'^Imported from (?:pacharanero|ohtf)/[\w.-]+ at [0-9a-fA-F]{7,40}\.?[ \t]*$', re.MULTILINE)
+PROVENANCE = re.compile(r'^(?:Imported from (?:pacharanero|ohtf)/[\w.-]+ at [0-9a-fA-F]{7,40}\.?|'
+                        r'Created from the (?:Marp|Reveal\.js) template in pacharanero/presentations\.)[ \t]*$', re.MULTILINE)
 TALK_LINK = re.compile(r'https://marcusbaw\.com/presentations/\d{4}/[a-z0-9-]+/?(?=$|[\s)>])')
 VERSION = re.compile(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?')
 MARP_THEME = re.compile(r'/\*\s*@theme\s+[\w-]+\s*\*/')
@@ -146,7 +147,7 @@ def url_error(url, relative_to, published):
 def check_deck(deck, contents):
     readme = (deck / 'README.md').read_text(encoding='utf-8-sig')
     if not TALK_LINK.search(readme) or not PROVENANCE.search(readme):
-        yield f'{deck}/README.md: expected a talk page URL and an Imported from <owner>/<repo> at <commit> line'
+        yield f'{deck}/README.md: expected a talk page URL and import or template provenance'
     published = {path.relative_to(deck).as_posix() for path in contents}
     index = (deck / 'index.html').read_text(encoding='utf-8-sig')
     reveal = re.search(r'Reveal\.initialize\s*\(\s*\{(.*?)\}\s*\)', index, re.DOTALL)

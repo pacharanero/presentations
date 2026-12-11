@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Copy the Marp (default) or Reveal.js starter into a new YYYY-slug directory.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+exec python3 -B s/new_deck.py "$@"

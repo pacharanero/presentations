@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Marcus Baw
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
+name: PDF snapshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      deck:
+        description: 'Deck folder (YYYY-slug); leave blank for all decks'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install snapshot tools
+        run: |
+          python3 -m venv .private/pdf-venv
+          .private/pdf-venv/bin/pip install playwright==1.66.0
+          .private/pdf-venv/bin/python -m playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Render reviewed-source decks
+        env:
+          DECK: ${{ inputs.deck }}
+        run: |
+          export PATH="$PWD/.private/pdf-venv/bin:$PATH"
+          if [[ -n "$DECK" ]]; then
+            s/snapshot --output .private/pdf-snapshots -- "$DECK"
+          else
+            s/snapshot --output .private/pdf-snapshots
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deck-pdfs
+          path: .private/pdf-snapshots/*.pdf
+          if-no-files-found: error
+          retention-days: 7

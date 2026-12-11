@@ -33,7 +33,7 @@ R2 verified on 6 December 2026: the [first Pages deployment](https://github.com/
 - Side-by-side content uses Reveal's own layout helpers (`r-hstack`, `r-vstack`, `r-stack`) or a few lines of CSS grid in the deck's own CSS. Do not add Bootstrap or another CSS framework for columns.
 - Marp decks commit the built HTML (`index.html`) next to the Marp source. Publishing does not run Marp.
 - Root-absolute paths (`src="/..."`) are not allowed, because decks are served under a folder. None of the decks being imported uses them (checked 5 December 2026).
-- New decks start in this repository from `_template/`, which `s/build` does not publish, and follow house-style `presentations.md` (Reveal.js from a pinned CDN, the Marcus Baw visual identity, horizontal storyline with vertical drill-down). `s/new-deck YYYY-slug` copies the template. The talk page is created separately on marcusbaw.com with its `s/new-talk`.
+- New decks start from `_template/`, which `s/build` does not publish. `s/new-deck YYYY-slug` defaults to Marp; pass `--reveal` for a deck with vertical drill-down or interactive features. The generated README records the template as its provenance. Create the talk page separately on marcusbaw.com with its `s/new-talk`.
 - Final slide: where practical, the last slide links to the talk page on marcusbaw.com.
 
 ## Importing a deck
@@ -102,6 +102,10 @@ Selected OHTF decks can be published here with Marcus's approval. Keep the OHTF 
 - `s/serve` serves the repository root on the first free port in 8000-8030 and prints the address. Use the Rust `http-server` crate when installed, otherwise `python3 -m http.server`. Never open `index.html` straight from disk.
 - At an event, a local clone and `s/serve` is the offline fallback if the venue network fails.
 
+## PDF snapshots
+
+`s/snapshot` renders the Pages build in Chromium using Playwright. Reveal.js uses `?print-pdf` and Marp uses its own print stylesheet. The manually dispatched PDF workflow only runs on `live` and uploads temporary artefacts; it cannot commit or deploy. Commit reviewed copies in `snapshots/`, outside Pages. marcusbaw.com still decides which PDFs to publish.
+
 ## Checks
 
 `s/check` runs locally and in CI on every branch push and pull request. The Pages workflow calls the same CI before deploying from `live`. CI installs the REUSE CLI directly rather than using the Docker-based REUSE action, so `s/check` runs the same checks in both places.
@@ -119,4 +123,4 @@ Marcus's legacy decks use `LicenseRef-Slides`, meaning Marcus's own words and di
 
 ## House style
 
-House-style `presentations.md` currently says each talk is its own repository named after its folder slug. Once this repository is in use, that section changes to describe a single deck repository with a custom domain, and the per-talk template `pacharanero/reveal-js-cdn-template` is archived in favour of `_template/` (R12). That change is made in the house-style repository with Marcus's approval.
+`_template/reveal/` replaces `pacharanero/reveal-js-cdn-template` for new personal Reveal.js decks. The old demo URL stays online for existing links. R12 tracks the corresponding house-style proposal.

@@ -6,17 +6,15 @@
 import argparse
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 from deck_links import check_deck
+from site_config import DECK_GLOB, DECK_NAME
 
 
-DECK_GLOB = '[0-9][0-9][0-9][0-9]-*'
-DECK_NAME = re.compile(r'[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*')
 ROOT_FILES = ('index.html', '404.html', 'CNAME')
 FILE_LIMIT = 10_000_000
 SITE_LIMIT = 500_000_000

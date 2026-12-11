@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: 2026 Marcus Baw */
+/* SPDX-License-Identifier: MIT */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap");
+
+.reveal :is(h1, h2, h3) {
+  font-family: Oswald, "Arial Narrow", Arial, sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}

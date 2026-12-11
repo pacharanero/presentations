@@ -1,0 +1,22 @@
+/* SPDX-FileCopyrightText: 2026 Marcus Baw */
+/* SPDX-License-Identifier: CC-BY-SA-4.0 */
+/* @theme marcus */
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap');
+
+section {
+  background: #fdf6e3;
+  color: #26383c;
+  font-family: Arial, sans-serif;
+  font-size: 24pt;
+}
+
+section :is(h1, h2, h3) {
+  color: #24393a;
+  font-family: Oswald, 'Arial Narrow', Arial, sans-serif;
+  font-weight: 600;
+}
+
+section h1 { font-size: 56pt; }
+section h2 { font-size: 42pt; }
+section a { color: #146193; }

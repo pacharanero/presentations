@@ -16,6 +16,7 @@ Start with [spec/README.md](spec/README.md), then the [repository README](README
 ## Workflow
 
 - `s/serve` previews the source tree on localhost. `s/build` assembles the Pages artefact in `_site/`.
+- Before drafting a new deck, read the [template instructions](_template/README.md) and [slide-writing guide](_template/marcus-style-guide.md). `s/new-deck YYYY-slug` defaults to Marp; use `--reveal` for Reveal.js.
 - Before each commit, run `s/check` and `python3 -B -m unittest discover -s tests`. `s/check` also runs `reuse lint`. CI separately audits workflow changes with Zizmor.
 - Commit each validated parcel on `live`. Push only with Marcus's approval: pushing to `live` deploys `slides.marcusbaw.com`. Changes to other public repositories, including the website, redirect user site and old deck repositories, require separate approval before pushing or changing settings.
 

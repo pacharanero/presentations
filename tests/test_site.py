@@ -4,6 +4,7 @@
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -133,6 +134,28 @@ class SiteTest(unittest.TestCase):
     def test_check_requires_reveal_slide_hashes(self):
         self.write(f'{DECK}/index.html', '<script>Reveal.initialize({hash: false});</script>')
         self.assertIn('set hash: true', self.run_site('check').stderr)
+
+    def test_starters_create_the_right_files_and_do_not_overwrite(self):
+        template = SITE.parents[1] / '_template'
+        shutil.copytree(template, self.root / '_template')
+        script = SITE.with_name('new_deck.py')
+        for args, slug in (([], '2026-new-marp'), (['--reveal'], '2026-new-reveal')):
+            with self.subTest(slug=slug):
+                command = [sys.executable, '-B', script, *args, slug]
+                created = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+                self.assertEqual(created.returncode, 0, created.stderr)
+                deck = self.root / slug
+                index = (deck / 'index.html').read_text()
+                self.assertIn(f'https://marcusbaw.com/presentations/2026/{slug[5:]}/', index)
+                self.assertNotIn('@TALK_URL@', index)
+                self.assertEqual((deck / 'slides.md').exists(), not args)
+                self.assertNotEqual(subprocess.run(command, cwd=self.root, capture_output=True).returncode, 0)
+        self.assertNotEqual(subprocess.run([sys.executable, '-B', script, '../invalid'], cwd=self.root,
+                                          capture_output=True).returncode, 0)
+        self.write('snapshots/example.pdf', 'fixture')
+        self.assertEqual(self.run_site('build').returncode, 0)
+        self.assertFalse((self.root / '_site' / '_template').exists())
+        self.assertFalse((self.root / '_site' / 'snapshots').exists())
 
 
 if __name__ == '__main__':

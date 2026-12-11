@@ -1,4 +1,5 @@
 /_site/
+/worktrees/
 node_modules/
 /.private/
 __pycache__/
